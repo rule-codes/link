@@ -1,6 +1,8 @@
 import Cardinal
 import Index
-import Link_Test_Support
+import Index_Test_Support
+import Indexed_Test_Support
+import Link
 import Ordinal
 import Tagged
 import Testing

@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Link", targets: ["Link"]),
-
-        .library(name: "Link Foundation Integration", targets: ["Link Foundation Integration"]),
-        .library(name: "Link Test Support", targets: ["Link Test Support"]),
+        .library(name: "Link", targets: ["Link"])
     ],
     dependencies: [
         .package(
@@ -52,27 +49,12 @@ let package = Package(
             path: "Sources/Link"
         ),
 
-        .target(
-            name: "Link Foundation Integration",
-            dependencies: [
-                .target(name: "Link")
-            ],
-            path: "Sources/Link Foundation Integration"
-        ),
-        .target(
-            name: "Link Test Support",
-            dependencies: [
-                .target(name: "Link"),
-                .product(name: "Index Test Support", package: "index"),
-                .product(name: "Indexed Test Support", package: "indexed"),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Link Tests",
             dependencies: [
                 .target(name: "Link"),
-                .target(name: "Link Test Support"),
+                .product(name: "Index Test Support", package: "index"),
+                .product(name: "Indexed Test Support", package: "indexed"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Index", package: "index"),
                 .product(name: "Ordinal", package: "ordinal"),
