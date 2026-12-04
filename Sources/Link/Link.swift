@@ -94,87 +94,103 @@ extension Link {
     }
 
     @inlinable
-    public static func unlinkFirst<Tag: ~Copyable & ~Escapable>(
+    public static func unlink<Tag: ~Copyable & ~Escapable>(
+        from end: End,
         header: inout Header<Tag>,
         getLink: (Index<Tag>, Int) -> Index<Tag>,
         setLink: (Index<Tag>, Int, Index<Tag>) -> Void
     ) -> Index<Tag>? {
         precondition(N >= 1, "Link topology requires at least one link slot")
         let sentinel = header.sentinel
-        guard header.head != sentinel else { return nil }
+        switch end {
+        case .front:
+            guard header.head != sentinel else { return nil }
 
-        let slot = header.head
-        let nextSlot = getLink(slot, 0)
+            let slot = header.head
+            let nextSlot = getLink(slot, 0)
 
-        header.head = nextSlot
-        if nextSlot != sentinel {
-            if N >= 2 {
-                setLink(nextSlot, 1, sentinel)
+            header.head = nextSlot
+            if nextSlot != sentinel {
+                if N >= 2 {
+                    setLink(nextSlot, 1, sentinel)
+                }
+            } else {
+                header.tail = sentinel
             }
-        } else {
-            header.tail = sentinel
-        }
 
-        setLink(slot, 0, sentinel)
-        if N >= 2 {
-            setLink(slot, 1, sentinel)
-        }
+            setLink(slot, 0, sentinel)
+            if N >= 2 {
+                setLink(slot, 1, sentinel)
+            }
 
-        header.count = header.count.subtract.saturating(.one)
-        return slot
+            header.count = header.count.subtract.saturating(.one)
+            return slot
+
+        case .back:
+            guard header.tail != sentinel else { return nil }
+
+            let slot = header.tail
+
+            if N >= 2 {
+                let prevSlot = getLink(slot, 1)
+
+                header.tail = prevSlot
+                if prevSlot != sentinel {
+                    setLink(prevSlot, 0, sentinel)
+                } else {
+                    header.head = sentinel
+                }
+
+                setLink(slot, 0, sentinel)
+                setLink(slot, 1, sentinel)
+            } else {
+
+                var prevSlot = sentinel
+                if header.head != slot {
+                    var current = header.head
+                    while current != sentinel {
+                        let nextSlot = getLink(current, 0)
+                        if nextSlot == slot {
+                            prevSlot = current
+                            break
+                        }
+                        current = nextSlot
+                    }
+                }
+
+                header.tail = prevSlot
+                if prevSlot != sentinel {
+                    setLink(prevSlot, 0, sentinel)
+                } else {
+                    header.head = sentinel
+                }
+
+                setLink(slot, 0, sentinel)
+            }
+
+            header.count = header.count.subtract.saturating(.one)
+            return slot
+        }
     }
 
+    @available(*, deprecated, message: "rewrite: unlink(from: .front, header: $0, getLink: $1, setLink: $2)")
+    @inlinable
+    public static func unlinkFirst<Tag: ~Copyable & ~Escapable>(
+        header: inout Header<Tag>,
+        getLink: (Index<Tag>, Int) -> Index<Tag>,
+        setLink: (Index<Tag>, Int, Index<Tag>) -> Void
+    ) -> Index<Tag>? {
+        unlink(from: .front, header: &header, getLink: getLink, setLink: setLink)
+    }
+
+    @available(*, deprecated, message: "rewrite: unlink(from: .back, header: $0, getLink: $1, setLink: $2)")
     @inlinable
     public static func unlinkLast<Tag: ~Copyable & ~Escapable>(
         header: inout Header<Tag>,
         getLink: (Index<Tag>, Int) -> Index<Tag>,
         setLink: (Index<Tag>, Int, Index<Tag>) -> Void
     ) -> Index<Tag>? {
-        precondition(N >= 1, "Link topology requires at least one link slot")
-        let sentinel = header.sentinel
-        guard header.tail != sentinel else { return nil }
-
-        let slot = header.tail
-
-        if N >= 2 {
-            let prevSlot = getLink(slot, 1)
-
-            header.tail = prevSlot
-            if prevSlot != sentinel {
-                setLink(prevSlot, 0, sentinel)
-            } else {
-                header.head = sentinel
-            }
-
-            setLink(slot, 0, sentinel)
-            setLink(slot, 1, sentinel)
-        } else {
-
-            var prevSlot = sentinel
-            if header.head != slot {
-                var current = header.head
-                while current != sentinel {
-                    let nextSlot = getLink(current, 0)
-                    if nextSlot == slot {
-                        prevSlot = current
-                        break
-                    }
-                    current = nextSlot
-                }
-            }
-
-            header.tail = prevSlot
-            if prevSlot != sentinel {
-                setLink(prevSlot, 0, sentinel)
-            } else {
-                header.head = sentinel
-            }
-
-            setLink(slot, 0, sentinel)
-        }
-
-        header.count = header.count.subtract.saturating(.one)
-        return slot
+        unlink(from: .back, header: &header, getLink: getLink, setLink: setLink)
     }
 
     @inlinable
@@ -210,7 +226,7 @@ extension Link {
     public static func forEach<Tag: ~Copyable & ~Escapable>(
         header: Header<Tag>,
         getLink: (Index<Tag>, Int) -> Index<Tag>,
-        _ body: (Index<Tag>) -> Void
+        body: (Index<Tag>) -> Void
     ) {
         precondition(N >= 1, "Link topology requires at least one link slot")
         let sentinel = header.sentinel

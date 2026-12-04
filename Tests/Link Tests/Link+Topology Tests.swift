@@ -256,11 +256,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             )
         }
 
-        let slot = Link<2>.unlinkFirst(
-            header: &header,
-            getLink: pool.getLink,
-            setLink: pool.setLink
-        )
+        let slot = Link<2>.unlink(from: .front, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
         #expect(slot == 0)
         #expect(header.head == 1)
@@ -276,11 +272,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
 
         Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
-        let slot = Link<2>.unlinkFirst(
-            header: &header,
-            getLink: pool.getLink,
-            setLink: pool.setLink
-        )
+        let slot = Link<2>.unlink(from: .front, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
         #expect(slot == 0)
         #expect(header.head == header.sentinel)
@@ -306,7 +298,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             )
         }
 
-        let slot = Link<2>.unlinkLast(header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        let slot = Link<2>.unlink(from: .back, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
         #expect(slot == 2)
         #expect(header.tail == 1)
@@ -322,7 +314,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
 
         Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
-        let slot = Link<2>.unlinkLast(header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        let slot = Link<2>.unlink(from: .back, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
         #expect(slot == 0)
         #expect(header.head == header.sentinel)
@@ -411,11 +403,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         let pool = Pool(capacity: 4)
         var header = pool.makeHeader()
 
-        let slot = Link<2>.unlinkFirst(
-            header: &header,
-            getLink: pool.getLink,
-            setLink: pool.setLink
-        )
+        let slot = Link<2>.unlink(from: .front, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
         #expect(slot == nil)
         #expect(header.count == 0)
@@ -426,7 +414,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         let pool = Pool(capacity: 4)
         var header = pool.makeHeader()
 
-        let slot = Link<2>.unlinkLast(header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        let slot = Link<2>.unlink(from: .back, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
         #expect(slot == nil)
         #expect(header.count == 0)
@@ -447,9 +435,9 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             )
         }
 
-        _ = Link<2>.unlinkFirst(header: &header, getLink: pool.getLink, setLink: pool.setLink)
-        _ = Link<2>.unlinkFirst(header: &header, getLink: pool.getLink, setLink: pool.setLink)
-        _ = Link<2>.unlinkFirst(header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        _ = Link<2>.unlink(from: .front, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        _ = Link<2>.unlink(from: .front, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        _ = Link<2>.unlink(from: .front, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
         #expect(header.head == header.sentinel)
         #expect(header.tail == header.sentinel)
@@ -464,7 +452,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         var header = pool.makeHeader()
 
         Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
-        _ = Link<2>.unlinkFirst(header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        _ = Link<2>.unlink(from: .front, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
         pool.initializeNode(at: 0, element: 99)
         Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
@@ -515,11 +503,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         }
 
         var drained: [Int] = []
-        while let slot = Link<2>.unlinkFirst(
-            header: &header,
-            getLink: pool.getLink,
-            setLink: pool.setLink
-        ) {
+        while let slot = Link<2>.unlink(from: .front, header: &header, getLink: pool.getLink, setLink: pool.setLink) {
 
             drained.append(pool.element(at: slot.position.rawValue))
         }
@@ -544,11 +528,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         }
 
         var drained: [Int] = []
-        while let slot = Link<2>.unlinkLast(
-            header: &header,
-            getLink: pool.getLink,
-            setLink: pool.setLink
-        ) {
+        while let slot = Link<2>.unlink(from: .back, header: &header, getLink: pool.getLink, setLink: pool.setLink) {
 
             drained.append(pool.element(at: slot.position.rawValue))
         }
@@ -631,11 +611,11 @@ extension TopologyStorage {
     }
 }
 
-private enum TopologyContractTag {}
+private enum TopologyContract {}
 
 private func exerciseRejectedTopology<let N: Int>(_ operation: String, _: Link<N>.Type) {
-    typealias Position = Index<TopologyContractTag>
-    var header = Link<N>.Header<TopologyContractTag>(sentinel: 99)
+    typealias Position = Index<TopologyContract>
+    var header = Link<N>.Header<TopologyContract>(sentinel: 99)
     let getLink: (Position, Int) -> Position = { _, _ in exit(0) }
     let setLink: (Position, Int, Position) -> Void = { _, _, _ in exit(0) }
     switch operation {
@@ -655,10 +635,10 @@ private func exerciseRejectedTopology<let N: Int>(_ operation: String, _: Link<N
         Link<N>.unlink(0, header: &header, getLink: getLink, setLink: setLink)
 
     case "unlinkFirst":
-        _ = Link<N>.unlinkFirst(header: &header, getLink: getLink, setLink: setLink)
+        _ = Link<N>.unlink(from: .front, header: &header, getLink: getLink, setLink: setLink)
 
     case "unlinkLast":
-        _ = Link<N>.unlinkLast(header: &header, getLink: getLink, setLink: setLink)
+        _ = Link<N>.unlink(from: .back, header: &header, getLink: getLink, setLink: setLink)
 
     case "forEach":
         Link<N>.forEach(header: header, getLink: getLink) { _ in exit(0) }
@@ -689,8 +669,8 @@ extension `Link+Topology Tests` {
         func `Empty singly linked traversal and removal do not access storage`() {
             let storage = TopologyStorage<1>(capacity: 0)
             var header = Link<1>.Header<TopologyStorage<1>.Node>(sentinel: storage.sentinel)
-            #expect(Link<1>.unlinkFirst(header: &header, getLink: storage.getLink, setLink: storage.setLink) == nil)
-            #expect(Link<1>.unlinkLast(header: &header, getLink: storage.getLink, setLink: storage.setLink) == nil)
+            #expect(Link<1>.unlink(from: .front, header: &header, getLink: storage.getLink, setLink: storage.setLink) == nil)
+            #expect(Link<1>.unlink(from: .back, header: &header, getLink: storage.getLink, setLink: storage.setLink) == nil)
             storage.expectState(header, order: [])
         }
 
@@ -704,22 +684,22 @@ extension `Link+Topology Tests` {
             Link<1>.prepend(1, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             Link<1>.insert(2, after: 0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             storage.expectState(header, order: [1, 0, 2])
-            #expect(Link<1>.unlinkLast(header: &header, getLink: storage.getLink, setLink: storage.setLink) == 2)
+            #expect(Link<1>.unlink(from: .back, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 2)
             storage.expectState(header, order: [1, 0])
             storage.expectCleared(2)
             Link<1>.append(2, header: &header, getLink: storage.getLink, setLink: storage.setLink)
-            #expect(Link<1>.unlinkFirst(header: &header, getLink: storage.getLink, setLink: storage.setLink) == 1)
+            #expect(Link<1>.unlink(from: .front, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 1)
             storage.expectState(header, order: [0, 2])
             storage.expectCleared(1)
-            #expect(Link<1>.unlinkLast(header: &header, getLink: storage.getLink, setLink: storage.setLink) == 2)
-            #expect(Link<1>.unlinkLast(header: &header, getLink: storage.getLink, setLink: storage.setLink) == 0)
+            #expect(Link<1>.unlink(from: .back, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 2)
+            #expect(Link<1>.unlink(from: .back, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 0)
             storage.expectState(header, order: [])
             storage.expectCleared(0)
             storage.expectCleared(2)
 
             Link<1>.prepend(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             storage.expectState(header, order: [0])
-            #expect(Link<1>.unlinkFirst(header: &header, getLink: storage.getLink, setLink: storage.setLink) == 0)
+            #expect(Link<1>.unlink(from: .front, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 0)
             storage.expectState(header, order: [])
             storage.expectCleared(0)
             storage.expectCleared(3)
@@ -744,10 +724,10 @@ extension `Link+Topology Tests` {
             storage.expectCleared(3)
             Link<2>.append(3, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             storage.expectState(header, order: [1, 0, 2, 3])
-            #expect(Link<2>.unlinkFirst(header: &header, getLink: storage.getLink, setLink: storage.setLink) == 1)
+            #expect(Link<2>.unlink(from: .front, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 1)
             storage.expectState(header, order: [0, 2, 3])
             storage.expectCleared(1)
-            #expect(Link<2>.unlinkLast(header: &header, getLink: storage.getLink, setLink: storage.setLink) == 3)
+            #expect(Link<2>.unlink(from: .back, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 3)
             storage.expectState(header, order: [0, 2])
             storage.expectCleared(3)
             Link<2>.unlink(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
@@ -768,12 +748,12 @@ extension `Link+Topology Tests` {
 
             Link<2>.append(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             storage.expectState(header, order: [0])
-            #expect(Link<2>.unlinkLast(header: &header, getLink: storage.getLink, setLink: storage.setLink) == 0)
+            #expect(Link<2>.unlink(from: .back, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 0)
             storage.expectState(header, order: [])
             storage.expectCleared(0)
             Link<2>.append(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             storage.expectState(header, order: [0])
-            #expect(Link<2>.unlinkFirst(header: &header, getLink: storage.getLink, setLink: storage.setLink) == 0)
+            #expect(Link<2>.unlink(from: .front, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 0)
             storage.expectState(header, order: [])
             storage.expectCleared(0)
             Link<2>.prepend(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
@@ -802,10 +782,10 @@ extension `Link+Topology Tests` {
             Link<3>.unlink(2, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             storage.expectState(header, order: [1, 0, 3])
             storage.expectCleared(2)
-            #expect(Link<3>.unlinkFirst(header: &header, getLink: storage.getLink, setLink: storage.setLink) == 1)
+            #expect(Link<3>.unlink(from: .front, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 1)
             storage.expectState(header, order: [0, 3])
             storage.expectCleared(1)
-            #expect(Link<3>.unlinkLast(header: &header, getLink: storage.getLink, setLink: storage.setLink) == 3)
+            #expect(Link<3>.unlink(from: .back, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 3)
             storage.expectState(header, order: [0])
             storage.expectCleared(3)
             Link<3>.unlink(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
