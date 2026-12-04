@@ -641,21 +641,28 @@ private func exerciseRejectedTopology<let N: Int>(_ operation: String, _: Link<N
     switch operation {
     case "append":
         Link<N>.append(0, header: &header, getLink: getLink, setLink: setLink)
+
     case "prepend":
         Link<N>.prepend(0, header: &header, getLink: getLink, setLink: setLink)
+
     case "insert":
         Link<N>.insert(0, after: 1, header: &header, getLink: getLink, setLink: setLink)
+
     case "unlink":
         header.head = 0
         header.tail = 0
         header.count = 1
         Link<N>.unlink(0, header: &header, getLink: getLink, setLink: setLink)
+
     case "unlinkFirst":
         _ = Link<N>.unlinkFirst(header: &header, getLink: getLink, setLink: setLink)
+
     case "unlinkLast":
         _ = Link<N>.unlinkLast(header: &header, getLink: getLink, setLink: setLink)
+
     case "forEach":
         Link<N>.forEach(header: header, getLink: getLink) { _ in exit(0) }
+
     default:
         exit(0)
     }
