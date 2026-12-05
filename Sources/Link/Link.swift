@@ -95,14 +95,14 @@ extension Link {
 
     @inlinable
     public static func unlink<Tag: ~Copyable & ~Escapable>(
-        from end: End,
+        from position: Position,
         header: inout Header<Tag>,
         getLink: (Index<Tag>, Int) -> Index<Tag>,
         setLink: (Index<Tag>, Int, Index<Tag>) -> Void
     ) -> Index<Tag>? {
         precondition(N >= 1, "Link topology requires at least one link slot")
         let sentinel = header.sentinel
-        switch end {
+        switch position {
         case .front:
             guard header.head != sentinel else { return nil }
 
