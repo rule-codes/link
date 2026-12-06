@@ -6,7 +6,4 @@ extension Link {
 
         case back
     }
-
-    @available(*, deprecated, renamed: "Position")
-    public typealias End = Position
 }

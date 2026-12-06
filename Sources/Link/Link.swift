@@ -173,26 +173,6 @@ extension Link {
         }
     }
 
-    @available(*, deprecated, message: "rewrite: unlink(from: .front, header: $0, getLink: $1, setLink: $2)")
-    @inlinable
-    public static func unlinkFirst<Tag: ~Copyable & ~Escapable>(
-        header: inout Header<Tag>,
-        getLink: (Index<Tag>, Int) -> Index<Tag>,
-        setLink: (Index<Tag>, Int, Index<Tag>) -> Void
-    ) -> Index<Tag>? {
-        unlink(from: .front, header: &header, getLink: getLink, setLink: setLink)
-    }
-
-    @available(*, deprecated, message: "rewrite: unlink(from: .back, header: $0, getLink: $1, setLink: $2)")
-    @inlinable
-    public static func unlinkLast<Tag: ~Copyable & ~Escapable>(
-        header: inout Header<Tag>,
-        getLink: (Index<Tag>, Int) -> Index<Tag>,
-        setLink: (Index<Tag>, Int, Index<Tag>) -> Void
-    ) -> Index<Tag>? {
-        unlink(from: .back, header: &header, getLink: getLink, setLink: setLink)
-    }
-
     @inlinable
     public static func insert<Tag: ~Copyable & ~Escapable>(
         _ index: Index<Tag>,
