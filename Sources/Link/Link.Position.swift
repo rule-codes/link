@@ -1,9 +1,12 @@
 extension Link {
 
-    public enum Position: Sendable, Hashable {
+    public typealias Position = __LinkPosition
+}
 
-        case front
+@frozen
+public enum __LinkPosition: Sendable, Hashable {
 
-        case back
-    }
+    case front
+
+    case back
 }

@@ -24,7 +24,8 @@ private final class Pool {
 
     init(capacity: UInt) {
         self.capacity = capacity
-        unsafe (self.base = .allocate(capacity: Int(capacity)))
+        let base = UnsafeMutablePointer<N>.allocate(capacity: Int(capacity))
+        unsafe self.base = base
     }
 
     deinit {

@@ -5,7 +5,7 @@ public import Tagged
 
 extension Link {
 
-    public struct Header<Tag: ~Copyable & ~Escapable>: Copyable, Sendable {
+    @frozen public struct Header<Tag: ~Copyable & ~Escapable>: Copyable, Sendable {
 
         public var head: Index<Tag>
 

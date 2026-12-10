@@ -4,7 +4,7 @@ import Indexed
 public import Ordinal
 public import Tagged
 
-public enum Link<let N: Int> {}
+@frozen public enum Link<let N: Int> {}
 
 extension Link {
 
