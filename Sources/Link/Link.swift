@@ -15,7 +15,7 @@ extension Link {
         getLink: (Index<Tag>, Int) -> Index<Tag>,
         setLink: (Index<Tag>, Int, Index<Tag>) -> Void
     ) {
-        precondition(N >= 1, "Link topology requires at least one link slot")
+        precondition(N >= 1)
         let sentinel = header.sentinel
 
         if header.tail != sentinel {
@@ -42,7 +42,7 @@ extension Link {
         getLink: (Index<Tag>, Int) -> Index<Tag>,
         setLink: (Index<Tag>, Int, Index<Tag>) -> Void
     ) {
-        precondition(N >= 1, "Link topology requires at least one link slot")
+        precondition(N >= 1)
         let sentinel = header.sentinel
 
         if header.head != sentinel {
@@ -70,7 +70,7 @@ extension Link {
         getLink: (Index<Tag>, Int) -> Index<Tag>,
         setLink: (Index<Tag>, Int, Index<Tag>) -> Void
     ) {
-        precondition(N >= 2, "Arbitrary unlink requires at least two link slots")
+        precondition(N >= 2)
         let sentinel = header.sentinel
         let prevIndex = getLink(index, 1)
         let nextIndex = getLink(index, 0)
@@ -100,7 +100,7 @@ extension Link {
         getLink: (Index<Tag>, Int) -> Index<Tag>,
         setLink: (Index<Tag>, Int, Index<Tag>) -> Void
     ) -> Index<Tag>? {
-        precondition(N >= 1, "Link topology requires at least one link slot")
+        precondition(N >= 1)
         let sentinel = header.sentinel
         switch position {
         case .front:
@@ -181,7 +181,7 @@ extension Link {
         getLink: (Index<Tag>, Int) -> Index<Tag>,
         setLink: (Index<Tag>, Int, Index<Tag>) -> Void
     ) {
-        precondition(N >= 1, "Link topology requires at least one link slot")
+        precondition(N >= 1)
         let sentinel = header.sentinel
         let nextSlot = getLink(position, 0)
 
@@ -208,7 +208,7 @@ extension Link {
         getLink: (Index<Tag>, Int) -> Index<Tag>,
         body: (Index<Tag>) -> Void
     ) {
-        precondition(N >= 1, "Link topology requires at least one link slot")
+        precondition(N >= 1)
         let sentinel = header.sentinel
         var current = header.head
         while current != sentinel {
