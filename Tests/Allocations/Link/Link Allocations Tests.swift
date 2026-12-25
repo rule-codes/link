@@ -21,19 +21,19 @@
         }
 
         @Test
-        func `Link.append(_:header:getLink:setLink:) makes no allocation`() {
-            Self.record("Link.append(_:header:getLink:setLink:)", expected: 0) {
+        func `Link.append(_:header:setLink:) makes no allocation`() {
+            Self.record("Link.append(_:header:setLink:)", expected: 0) {
                 var header = Self.linkHeader()
-                Link<2>.append(Self.linkIndex, header: &header, getLink: { _, _ in Self.linkSentinel }, setLink: { _, _, _ in })
+                Link<2>.append(Self.linkIndex, header: &header, setLink: { _, _, _ in })
                 Benchmark.consume(header)
             }
         }
 
         @Test
-        func `Link.prepend(_:header:getLink:setLink:) makes no allocation`() {
-            Self.record("Link.prepend(_:header:getLink:setLink:)", expected: 0) {
+        func `Link.prepend(_:header:setLink:) makes no allocation`() {
+            Self.record("Link.prepend(_:header:setLink:)", expected: 0) {
                 var header = Self.linkHeader()
-                Link<2>.prepend(Self.linkIndex, header: &header, getLink: { _, _ in Self.linkSentinel }, setLink: { _, _, _ in })
+                Link<2>.prepend(Self.linkIndex, header: &header, setLink: { _, _, _ in })
                 Benchmark.consume(header)
             }
         }

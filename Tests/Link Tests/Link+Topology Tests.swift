@@ -94,7 +94,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         pool.initializeNode(at: 0, element: 10)
         var header = pool.makeHeader()
 
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
 
         #expect(header.head == 0)
         #expect(header.tail == 0)
@@ -108,8 +108,8 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         pool.initializeNode(at: 1, element: 20)
         var header = pool.makeHeader()
 
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
-        Link<2>.append(1, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
+        Link<2>.append(1, header: &header, setLink: pool.setLink)
 
         #expect(header.head == 0)
         #expect(header.tail == 1)
@@ -124,7 +124,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         pool.setLink(0, 1, 3)
         var header = pool.makeHeader()
 
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
 
         #expect(pool.getLink(0, 1) == header.sentinel)
         #expect(pool.getLink(0, 0) == header.sentinel)
@@ -136,9 +136,9 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         (0..<3 as Range<UInt>).forEach { i in pool.initializeNode(at: i, element: Int(i) * 10) }
         var header = pool.makeHeader()
 
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
-        Link<2>.append(1, header: &header, getLink: pool.getLink, setLink: pool.setLink)
-        Link<2>.append(2, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
+        Link<2>.append(1, header: &header, setLink: pool.setLink)
+        Link<2>.append(2, header: &header, setLink: pool.setLink)
 
         #expect(pool.collect(header) == [0, 1, 2])
         #expect(header.count == 3)
@@ -153,7 +153,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         pool.initializeNode(at: 0, element: 10)
         var header = pool.makeHeader()
 
-        Link<2>.prepend(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.prepend(0, header: &header, setLink: pool.setLink)
 
         #expect(header.head == 0)
         #expect(header.tail == 0)
@@ -166,9 +166,9 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         (0..<3 as Range<UInt>).forEach { i in pool.initializeNode(at: i, element: Int(i)) }
         var header = pool.makeHeader()
 
-        Link<2>.prepend(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
-        Link<2>.prepend(1, header: &header, getLink: pool.getLink, setLink: pool.setLink)
-        Link<2>.prepend(2, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.prepend(0, header: &header, setLink: pool.setLink)
+        Link<2>.prepend(1, header: &header, setLink: pool.setLink)
+        Link<2>.prepend(2, header: &header, setLink: pool.setLink)
 
         #expect(pool.collect(header) == [2, 1, 0])
         #expect(header.head == 2)
@@ -185,9 +185,9 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         (0..<3 as Range<UInt>).forEach { i in pool.initializeNode(at: i, element: Int(i)) }
         var header = pool.makeHeader()
 
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
-        Link<2>.append(1, header: &header, getLink: pool.getLink, setLink: pool.setLink)
-        Link<2>.append(2, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
+        Link<2>.append(1, header: &header, setLink: pool.setLink)
+        Link<2>.append(2, header: &header, setLink: pool.setLink)
 
         Link<2>.unlink(1, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
@@ -205,7 +205,6 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             Link<2>.append(
                 Index(_unchecked: Ordinal(i)),
                 header: &header,
-                getLink: pool.getLink,
                 setLink: pool.setLink
             )
         }
@@ -227,7 +226,6 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             Link<2>.append(
                 Index(_unchecked: Ordinal(i)),
                 header: &header,
-                getLink: pool.getLink,
                 setLink: pool.setLink
             )
         }
@@ -252,7 +250,6 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             Link<2>.append(
                 Index(_unchecked: Ordinal(i)),
                 header: &header,
-                getLink: pool.getLink,
                 setLink: pool.setLink
             )
         }
@@ -271,7 +268,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         pool.initializeNode(at: 0, element: 10)
         var header = pool.makeHeader()
 
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
 
         let slot = Link<2>.unlink(from: .front, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
@@ -294,7 +291,6 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             Link<2>.append(
                 Index(_unchecked: Ordinal(i)),
                 header: &header,
-                getLink: pool.getLink,
                 setLink: pool.setLink
             )
         }
@@ -313,7 +309,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         pool.initializeNode(at: 0, element: 10)
         var header = pool.makeHeader()
 
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
 
         let slot = Link<2>.unlink(from: .back, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
@@ -332,8 +328,8 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         (0..<3 as Range<UInt>).forEach { i in pool.initializeNode(at: i, element: Int(i)) }
         var header = pool.makeHeader()
 
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
-        Link<2>.append(2, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
+        Link<2>.append(2, header: &header, setLink: pool.setLink)
 
         Link<2>.insert(1, after: 0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
@@ -347,7 +343,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         (0..<2 as Range<UInt>).forEach { i in pool.initializeNode(at: i, element: Int(i)) }
         var header = pool.makeHeader()
 
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
 
         Link<2>.insert(1, after: 0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
@@ -369,7 +365,6 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             Link<2>.append(
                 Index(_unchecked: Ordinal(i)),
                 header: &header,
-                getLink: pool.getLink,
                 setLink: pool.setLink
             )
         }
@@ -431,7 +426,6 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             Link<2>.append(
                 Index(_unchecked: Ordinal(i)),
                 header: &header,
-                getLink: pool.getLink,
                 setLink: pool.setLink
             )
         }
@@ -452,11 +446,11 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         (0..<2 as Range<UInt>).forEach { i in pool.initializeNode(at: i, element: Int(i)) }
         var header = pool.makeHeader()
 
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
         _ = Link<2>.unlink(from: .front, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
         pool.initializeNode(at: 0, element: 99)
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
 
         #expect(header.head == 0)
         #expect(header.tail == 0)
@@ -472,15 +466,15 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         (0..<5 as Range<UInt>).forEach { i in pool.initializeNode(at: i, element: Int(i)) }
         var header = pool.makeHeader()
 
-        Link<2>.append(0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(0, header: &header, setLink: pool.setLink)
 
-        Link<2>.append(1, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(1, header: &header, setLink: pool.setLink)
 
-        Link<2>.prepend(2, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.prepend(2, header: &header, setLink: pool.setLink)
 
         Link<2>.insert(3, after: 0, header: &header, getLink: pool.getLink, setLink: pool.setLink)
 
-        Link<2>.prepend(4, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.prepend(4, header: &header, setLink: pool.setLink)
 
         #expect(pool.collect(header) == [4, 2, 0, 3, 1])
         #expect(header.head == 4)
@@ -498,7 +492,6 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             Link<2>.append(
                 Index(_unchecked: Ordinal(i)),
                 header: &header,
-                getLink: pool.getLink,
                 setLink: pool.setLink
             )
         }
@@ -523,7 +516,6 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             Link<2>.append(
                 Index(_unchecked: Ordinal(i)),
                 header: &header,
-                getLink: pool.getLink,
                 setLink: pool.setLink
             )
         }
@@ -548,7 +540,6 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
             Link<2>.append(
                 Index(_unchecked: Ordinal(i)),
                 header: &header,
-                getLink: pool.getLink,
                 setLink: pool.setLink
             )
         }
@@ -557,7 +548,7 @@ extension `Link+Topology Tests`.`Linked topology operations preserve ordered nod
         #expect(pool.collect(header) == [0, 2])
 
         pool.initializeNode(at: 3, element: 99)
-        Link<2>.append(3, header: &header, getLink: pool.getLink, setLink: pool.setLink)
+        Link<2>.append(3, header: &header, setLink: pool.setLink)
         #expect(pool.collect(header) == [0, 2, 3])
         #expect(header.count == 3)
     }
@@ -621,10 +612,10 @@ private func exerciseRejectedTopology<let N: Int>(_ operation: String, _: Link<N
     let setLink: (Position, Int, Position) -> Void = { _, _, _ in exit(0) }
     switch operation {
     case "append":
-        Link<N>.append(0, header: &header, getLink: getLink, setLink: setLink)
+        Link<N>.append(0, header: &header, setLink: setLink)
 
     case "prepend":
-        Link<N>.prepend(0, header: &header, getLink: getLink, setLink: setLink)
+        Link<N>.prepend(0, header: &header, setLink: setLink)
 
     case "insert":
         Link<N>.insert(0, after: 1, header: &header, getLink: getLink, setLink: setLink)
@@ -680,15 +671,15 @@ extension `Link+Topology Tests` {
             let storage = TopologyStorage<1>(capacity: 5)
             var header = Link<1>.Header<TopologyStorage<1>.Node>(sentinel: storage.sentinel)
 
-            Link<1>.append(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<1>.append(0, header: &header, setLink: storage.setLink)
             storage.expectState(header, order: [0])
-            Link<1>.prepend(1, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<1>.prepend(1, header: &header, setLink: storage.setLink)
             Link<1>.insert(2, after: 0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             storage.expectState(header, order: [1, 0, 2])
             #expect(Link<1>.unlink(from: .back, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 2)
             storage.expectState(header, order: [1, 0])
             storage.expectCleared(2)
-            Link<1>.append(2, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<1>.append(2, header: &header, setLink: storage.setLink)
             #expect(Link<1>.unlink(from: .front, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 1)
             storage.expectState(header, order: [0, 2])
             storage.expectCleared(1)
@@ -698,7 +689,7 @@ extension `Link+Topology Tests` {
             storage.expectCleared(0)
             storage.expectCleared(2)
 
-            Link<1>.prepend(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<1>.prepend(0, header: &header, setLink: storage.setLink)
             storage.expectState(header, order: [0])
             #expect(Link<1>.unlink(from: .front, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 0)
             storage.expectState(header, order: [])
@@ -715,15 +706,15 @@ extension `Link+Topology Tests` {
             storage.setLink(4, 0, 4)
             storage.setLink(4, 1, 4)
 
-            Link<2>.append(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
-            Link<2>.append(2, header: &header, getLink: storage.getLink, setLink: storage.setLink)
-            Link<2>.prepend(1, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<2>.append(0, header: &header, setLink: storage.setLink)
+            Link<2>.append(2, header: &header, setLink: storage.setLink)
+            Link<2>.prepend(1, header: &header, setLink: storage.setLink)
             Link<2>.insert(3, after: 0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             storage.expectState(header, order: [1, 0, 3, 2])
             Link<2>.unlink(3, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             storage.expectState(header, order: [1, 0, 2])
             storage.expectCleared(3)
-            Link<2>.append(3, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<2>.append(3, header: &header, setLink: storage.setLink)
             storage.expectState(header, order: [1, 0, 2, 3])
             #expect(Link<2>.unlink(from: .front, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 1)
             storage.expectState(header, order: [0, 2, 3])
@@ -747,17 +738,17 @@ extension `Link+Topology Tests` {
             let storage = TopologyStorage<2>(capacity: 1)
             var header = Link<2>.Header<TopologyStorage<2>.Node>(sentinel: storage.sentinel)
 
-            Link<2>.append(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<2>.append(0, header: &header, setLink: storage.setLink)
             storage.expectState(header, order: [0])
             #expect(Link<2>.unlink(from: .back, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 0)
             storage.expectState(header, order: [])
             storage.expectCleared(0)
-            Link<2>.append(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<2>.append(0, header: &header, setLink: storage.setLink)
             storage.expectState(header, order: [0])
             #expect(Link<2>.unlink(from: .front, header: &header, getLink: storage.getLink, setLink: storage.setLink) == 0)
             storage.expectState(header, order: [])
             storage.expectCleared(0)
-            Link<2>.prepend(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<2>.prepend(0, header: &header, setLink: storage.setLink)
             storage.expectState(header, order: [0])
             Link<2>.unlink(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             storage.expectState(header, order: [])
@@ -771,13 +762,13 @@ extension `Link+Topology Tests` {
             var header = Link<3>.Header<TopologyStorage<3>.Node>(sentinel: storage.sentinel)
             storage.setLink(4, 2, 104)
 
-            Link<3>.append(0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<3>.append(0, header: &header, setLink: storage.setLink)
             storage.setLink(0, 2, 100)
-            Link<3>.prepend(1, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<3>.prepend(1, header: &header, setLink: storage.setLink)
             storage.setLink(1, 2, 101)
             Link<3>.insert(2, after: 0, header: &header, getLink: storage.getLink, setLink: storage.setLink)
             storage.setLink(2, 2, 102)
-            Link<3>.append(3, header: &header, getLink: storage.getLink, setLink: storage.setLink)
+            Link<3>.append(3, header: &header, setLink: storage.setLink)
             storage.setLink(3, 2, 103)
             storage.expectState(header, order: [1, 0, 2, 3])
             Link<3>.unlink(2, header: &header, getLink: storage.getLink, setLink: storage.setLink)

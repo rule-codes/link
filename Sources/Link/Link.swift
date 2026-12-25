@@ -12,7 +12,6 @@ extension Link {
     public static func append<Tag: ~Copyable & ~Escapable>(
         _ index: Index<Tag>,
         header: inout Header<Tag>,
-        getLink: (Index<Tag>, Int) -> Index<Tag>,
         setLink: (Index<Tag>, Int, Index<Tag>) -> Void
     ) {
         precondition(N >= 1)
@@ -39,7 +38,6 @@ extension Link {
     public static func prepend<Tag: ~Copyable & ~Escapable>(
         _ index: Index<Tag>,
         header: inout Header<Tag>,
-        getLink: (Index<Tag>, Int) -> Index<Tag>,
         setLink: (Index<Tag>, Int, Index<Tag>) -> Void
     ) {
         precondition(N >= 1)
